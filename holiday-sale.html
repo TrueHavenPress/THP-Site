@@ -138,7 +138,7 @@ src="https://www.facebook.com/tr?id=136948336027304&ev=PageView&noscript=1"
     .hol-card ul { margin: 0 0 20px; padding-left: 1.15em; display: flex; flex-direction: column; gap: 8px; }
     .hol-card li { margin: 0; font-size: 0.94rem; line-height: 1.55; color: var(--color-text); }
     .hol-card li::marker { color: var(--color-primary); }
-    .hol-card .hol-pick { margin-top: auto; }
+    .hol-card .hol-actions { margin-top: auto; }
     /* Eligibility note, set apart the way the Marketing and Editing pages set
        their callouts apart, so it reads as a condition rather than a feature. */
     .hol-qual {
@@ -161,6 +161,19 @@ src="https://www.facebook.com/tr?id=136948336027304&ev=PageView&noscript=1"
     .hol-pick:hover, .hol-pick:focus { background: #8f1613; color: #fff; text-decoration: none; }
     .hol-pick:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
 
+    /* Two actions per offer. The call is the main one, because at these prices
+       most visitors have a question before they have a card in hand; buying
+       outright is kept for the ones who already know what they want, so it is
+       quieter but still a real button. */
+    .hol-actions { display: flex; flex-direction: column; gap: 9px; }
+    .hol-pick--buy {
+      background: transparent; color: var(--color-secondary);
+      border-color: var(--color-border); font-size: 0.78rem; padding: 9px 18px;
+    }
+    .hol-pick--buy:hover, .hol-pick--buy:focus {
+      background: #b41e1a; color: #fff; border-color: transparent;
+    }
+
     /* The bundle is the offer we want chosen, so it is given the full width
        below the three and the only reversed colour treatment on the page. */
     .hol-bundle {
@@ -177,6 +190,8 @@ src="https://www.facebook.com/tr?id=136948336027304&ev=PageView&noscript=1"
     .hol-bundle .hol-sep { display: block; margin: 2px 0 14px; font-size: 0.86rem; color: rgba(255,255,255,0.78); }
     .hol-bundle .hol-pick { background: #ffffff; color: #b41e1a; }
     .hol-bundle .hol-pick:hover, .hol-bundle .hol-pick:focus { background: var(--color-bg-alt); color: #8f1613; }
+    .hol-bundle .hol-pick--buy { background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.55); }
+    .hol-bundle .hol-pick--buy:hover, .hol-bundle .hol-pick--buy:focus { background: #ffffff; color: #8f1613; border-color: transparent; }
 
     .hol-how { background: var(--color-bg-alt); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
     .hol-how .hol-wrap { padding-block: 2.5rem; }
@@ -223,7 +238,7 @@ src="https://www.facebook.com/tr?id=136948336027304&ev=PageView&noscript=1"
 
     <div class="hol-hero-inner">
       <p class="hol-eyebrow"><!-- qik-text hero-eyebrow (Small line above the hero heading) -->Happy Holidays 2026!<!-- qik-end --></p>
-      <h1><!-- qik hero-heading (Main hero heading) -->Make your book easy to find, hard to ignore, and impossible to forget this Christmas.<!-- qik-end --></h1>
+      <h1><!-- qik hero-heading (Main hero heading) -->Make your book easier to find, harder to ignore, and impossible to forget this Christmas.<!-- qik-end --></h1>
     </div>
   </section>
 
@@ -247,7 +262,10 @@ src="https://www.facebook.com/tr?id=136948336027304&ev=PageView&noscript=1"
         </ul>
         <!-- qik-end -->
         <p class="hol-qual"><!-- qik amazon-optimization-qualifier (Fine print about eligibility: amazon optimization) -->Title must be in author&rsquo;s KDP account. Category, keywords, and book description can be updated on Amazon and IngramSpark, both included.<!-- qik-end --></p>
-        <a class="hol-pick" href="https://www.paypal.com/ncp/payment/ASX69B7KQA2H8" target="_blank" rel="noopener" data-value="199"><!-- qik-text amazon-optimization-button-label (Buy button label: amazon optimization) -->BUY NOW<!-- qik-end --></a>
+        <div class="hol-actions">
+          <a class="hol-pick" href="https://tidycal.com/truehavenpress/bestseller-campaign-eligibility-check" target="_blank" rel="noopener"><!-- qik-text amazon-optimization-ask-label (Main button label, books a call: amazon optimization) -->BOOK A CALL TO LEARN MORE<!-- qik-end --></a>
+          <a class="hol-pick hol-pick--buy" href="https://www.paypal.com/ncp/payment/ASX69B7KQA2H8" target="_blank" rel="noopener" data-value="199"><!-- qik-text amazon-optimization-button-label (Buy button label: amazon optimization) -->Buy now<!-- qik-end --></a>
+        </div>
       </div>
 
       <!-- ── Bestseller campaign ── -->
@@ -264,8 +282,11 @@ src="https://www.facebook.com/tr?id=136948336027304&ev=PageView&noscript=1"
           <li>Become a #1 bestselling author, guaranteed.</li>
         </ul>
         <!-- qik-end -->
-        <p class="hol-qual"><!-- qik bestseller-campaign-qualifier (Fine print about eligibility: bestseller campaign) -->Title must be in author&rsquo;s KDP account, eBook must be Select status, or eligible to be enrolled, and have at least 3 free days available for use. Not sure? <a href="https://tidycal.com/truehavenpress/bestseller-campaign-eligibility-check" target="_blank" rel="noopener">Schedule a brief consultation</a>.<!-- qik-end --></p>
-        <a class="hol-pick" href="https://www.paypal.com/ncp/payment/GGA2LVX2TUGXE" target="_blank" rel="noopener" data-value="699"><!-- qik-text bestseller-campaign-button-label (Buy button label: bestseller campaign) -->BUY NOW<!-- qik-end --></a>
+        <p class="hol-qual"><!-- qik bestseller-campaign-qualifier (Fine print about eligibility: bestseller campaign) -->Title must be in author&rsquo;s KDP account, eBook must be Select status, or eligible to be enrolled, and have at least 3 free days available for use.<!-- qik-end --></p>
+        <div class="hol-actions">
+          <a class="hol-pick" href="https://tidycal.com/truehavenpress/bestseller-campaign-eligibility-check" target="_blank" rel="noopener"><!-- qik-text bestseller-campaign-ask-label (Main button label, books a call: bestseller campaign) -->BOOK A CALL TO LEARN MORE<!-- qik-end --></a>
+          <a class="hol-pick hol-pick--buy" href="https://www.paypal.com/ncp/payment/GGA2LVX2TUGXE" target="_blank" rel="noopener" data-value="699"><!-- qik-text bestseller-campaign-button-label (Buy button label: bestseller campaign) -->Buy now<!-- qik-end --></a>
+        </div>
       </div>
 
       <!-- ── Holiday images ── -->
@@ -283,7 +304,10 @@ src="https://www.facebook.com/tr?id=136948336027304&ev=PageView&noscript=1"
         </ul>
         <!-- qik-end -->
         <p class="hol-qual"><!-- qik holiday-images-qualifier (Fine print about eligibility: holiday images) -->However you published, these images can be used on websites, social media, email marketing, and more.<!-- qik-end --></p>
-        <a class="hol-pick" href="https://www.paypal.com/ncp/payment/H7VP32FSUU3LL" target="_blank" rel="noopener" data-value="99"><!-- qik-text holiday-images-button-label (Buy button label: holiday images) -->BUY NOW<!-- qik-end --></a>
+        <div class="hol-actions">
+          <a class="hol-pick" href="https://tidycal.com/truehavenpress/bestseller-campaign-eligibility-check" target="_blank" rel="noopener"><!-- qik-text holiday-images-ask-label (Main button label, books a call: holiday images) -->BOOK A CALL TO LEARN MORE<!-- qik-end --></a>
+          <a class="hol-pick hol-pick--buy" href="https://www.paypal.com/ncp/payment/H7VP32FSUU3LL" target="_blank" rel="noopener" data-value="99"><!-- qik-text holiday-images-button-label (Buy button label: holiday images) -->Buy now<!-- qik-end --></a>
+        </div>
       </div>
 
     </div>
@@ -299,7 +323,10 @@ src="https://www.facebook.com/tr?id=136948336027304&ev=PageView&noscript=1"
       <div class="hol-bundle-buy">
         <span class="hol-now"><!-- qik-text bundle-sale-price (Bundle sale price) -->$899<!-- qik-end --></span>
         <span class="hol-sep"><!-- qik-text bundle-savings (Regular price and savings line for the bundle) -->Regularly $1,397. You save $498.<!-- qik-end --></span>
-        <a class="hol-pick" href="https://www.paypal.com/ncp/payment/RQYYE5FLQ7NTJ" target="_blank" rel="noopener" data-value="899"><!-- qik-text bundle-button-label (Bundle buy button label) -->BUY NOW<!-- qik-end --></a>
+        <div class="hol-actions">
+          <a class="hol-pick" href="https://tidycal.com/truehavenpress/bestseller-campaign-eligibility-check" target="_blank" rel="noopener"><!-- qik-text bundle-ask-label (Bundle main button label, books a call) -->BOOK A CALL TO LEARN MORE<!-- qik-end --></a>
+          <a class="hol-pick hol-pick--buy" href="https://www.paypal.com/ncp/payment/RQYYE5FLQ7NTJ" target="_blank" rel="noopener" data-value="899"><!-- qik-text bundle-button-label (Bundle buy button label) -->Buy now<!-- qik-end --></a>
+        </div>
       </div>
     </div>
 
